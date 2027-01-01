@@ -1,0 +1,32 @@
+{
+  "name": "my-project",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "astro build",
+    "deploy": "npm run build && wrangler deploy",
+    "dev": "astro dev",
+    "format": "biome check --write .",
+    "lint": "biome ci .",
+    "preview": "astro preview",
+    "test": "node --test scripts/*.test.mjs",
+    "typecheck": "astro check",
+    "check": "npm run lint && npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "wrangler": "^4.177.0"
+  }
+}

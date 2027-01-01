@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content'
+import Page from '../layouts/Page.astro'
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+)
+---
+
+<Page title="my-project" description="Describe your site in one sentence.">
+  <h1>my-project</h1>
+  <p>Describe your site in one sentence.</p>
+  <h2>Posts</h2>
+  <ul>
+    {posts.map((post) => <li><a href={`/posts/${post.id}/`}>{post.data.title}</a></li>)}
+  </ul>
+</Page>
